@@ -6,9 +6,15 @@
 
 ## 내 담당 장소만 작업하기
 
+새로 만드는 게임 화면은 PC에서도 휴대폰과 같은 **세로 9:16**으로 유지합니다. 대화와 선택지는 [이세계 스타필드 대화창 규칙](agent.md#이세계-스타필드-대화창-규칙)을 따릅니다.
+
 [처음 받는 전체 ZIP 다운로드](https://github.com/hyun2xyz/twine-night-walks/archive/refs/heads/main.zip) · GitHub 가입 없이 받을 수 있습니다. 압축을 풀고 Codex에서 `agent.md`가 보이는 폴더를 여세요. 아래 예시에서 게임과 장소만 바꿔 말하면 됩니다.
 
 > agent.md를 읽어 줘. 나는 휴게소 식당과 편의점 담당이야. 두 곳만 열어 줘.
+
+이미 작업 중이라면 기존 폴더에서 아래 문장만 Codex에 보내세요.
+
+> https://github.com/hyun2xyz/twine-night-walks 의 main에서 AGENTS.md와 agent.md 두 파일만 최신으로 받아 읽어 줘. 내가 작업한 방과 다른 파일은 그대로 두고 새 규칙으로 이어서 작업해 줘.
 
 파일을 직접 받기 어려우면 Codex에 “https://github.com/hyun2xyz/twine-night-walks 를 이 컴퓨터에 받아서 agent.md를 읽어 줘”라고 먼저 말해도 됩니다.
 
