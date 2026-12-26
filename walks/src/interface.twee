@@ -31,12 +31,13 @@
     </div>
     <button id="back" title="이전 장소로 돌아가기 (S)" disabled><svg viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h12a6 6 0 0 1 0 12h-3"/></svg><span>뒤로</span></button>
   </footer>
-  <dialog id="plan" aria-labelledby="map-title">
+  <dialog id="plan" aria-label="지도">
     <div class="plan-inner">
-      <div class="plan-head"><h2 id="map-title">약도</h2><button id="close" aria-label="지도 닫기" title="닫기 (Esc)"><svg viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></svg></button></div>
+      <div class="plan-head">
+        <button id="zoom" aria-pressed="false" aria-label="지도 확대"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg></button>
+        <button id="close" aria-label="지도 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      </div>
       <div id="plot"><div id="diagram"></div></div>
-      <div class="legend"><span class="current">현 위치 <b id="location"></b></span><span class="tip">장소를 눌러 이동</span><button id="zoom" aria-pressed="false">＋ 확대</button></div>
-      <div id="keys">← → 회전　 ↑ ↓ 위아래　 W 이동　 S 뒤로　<br/>M 지도　 F 손전등　 H 표시　 R 정면</div>
     </div>
   </dialog>
 </main>

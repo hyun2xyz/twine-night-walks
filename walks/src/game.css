@@ -67,7 +67,6 @@ html, body, #walk { width:100%; height:100%; margin:0; padding:0; overflow:hidde
   #walk .exit {gap:3px}#walk .exit svg {width:31px;height:31px}
   #walk .exit span {font-size:13px}
 }
-@media(pointer:coarse){#keys{display:none}}
 @media(prefers-reduced-motion:reduce){#walk * {transition:none!important; animation:none!important}}
 #story {position:static;margin:0;padding:0}
 #walk .edge {position:absolute;top:52%;transform:translateY(-50%);background:#060606b5; pointer-events:auto;touch-action:none;padding:0 12px;gap:6px;font-size:14px;max-width:47vw;}

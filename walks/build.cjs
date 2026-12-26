@@ -14,6 +14,11 @@ const bin=process.env.TWEEGO_BIN||(fs.existsSync(join(installed,'bin/tweego'))?j
 const env={...process.env};
 if(!env.TWEEGO_PATH && fs.existsSync(join(installed,'storyformats')))env.TWEEGO_PATH=join(installed,'storyformats');
 const css='/* '+read('fonts/Galmuri-OFL.txt')+' */\n@font-face{font-family:Galmuri;font-weight:400;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,'+base64('fonts/Galmuri11.woff2')+') format("woff2")}\n'+read('src/game.css')+'\n'+read('src/plan.css');
+const atlas={
+  paper:'data:image/webp;base64,'+base64('art/folded-map.webp'),
+  words:'data:image/webp;base64,'+base64('art/map-labels.webp'),
+  labels:JSON.parse(read('art/map-labels.json'))
+};
 const assemble = (id,site) => {
   const source=read('story/'+id+'.twee');
   const parts=source.split(/^:: /m).filter(t=>t.split('\n')[0].includes('[room'));
@@ -45,7 +50,7 @@ const assemble = (id,site) => {
   try {
     file('walk.twee',source+'\n'+read('src/interface.twee'));
     file('style.css',css);
-    file('walk.js','setup.site='+JSON.stringify(site)+';\nsetup.photos='+JSON.stringify(photos)+';\n'+read('src/scenery.js')+'\n'+read('src/render.js')+'\n'+read('src/atlas.js')+'\n'+read('src/plan.js')+'\n'+read('src/gyro.js')+'\n'+read('src/game.js'));
+    file('walk.js','setup.site='+JSON.stringify(site)+';\nsetup.photos='+JSON.stringify(photos)+';\nsetup.atlas='+JSON.stringify(atlas)+';\n'+read('src/scenery.js')+'\n'+read('src/render.js')+'\n'+read('src/atlas.js')+'\n'+read('src/plan.js')+'\n'+read('src/gyro.js')+'\n'+read('src/game.js'));
     execFileSync(bin,['-f','sugarcube-2','--head='+join(__dirname,'src/preview.html'),'-o',join(dir,id+'.html'),join(dir,'walk.twee'),join(dir,'style.css'),join(dir,'walk.js')],{env,stdio:'inherit'});
     const out=join(output,id+'.html');
     fs.copyFileSync(join(dir,id+'.html'),out);

@@ -3,7 +3,8 @@ const path=require('node:path'), fs=require('node:fs'), assert=require('node:ass
 const {pathToFileURL}=require('node:url');
 const {chromium}=require('playwright');
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-const base=path.resolve(__dirname,'..');
+const root=path.resolve(__dirname,'..');
+const base=fs.existsSync(path.join(root,'sauna.html'))?root:path.join(root,'docs');
 const notes=process.env.SHOTS;
 const errors=[];
 const graph=id=>fs.readFileSync(path.join(__dirname,'story',id+'.twee'),'utf8').split(/^:: /m)
@@ -78,11 +79,28 @@ async function check(browser,id,phone){
   await p.keyboard.press('KeyR');await sleep(60);assert.equal(await picture(),h,'reset');
   await p.keyboard.press('KeyW');await at(exits[0]);await p.keyboard.press('KeyS');await at(first);
   await p.keyboard.press('KeyM');await p.locator('#plan[open]').waitFor();
+  await p.locator('.station.printed').first().waitFor();
   await shot('map');
   assert.equal(await p.locator('#drawing .zone').count(),rooms.length);
-  assert.equal(await p.locator('#atlas').evaluate(c=>c.width/c.height),1000/832);
-  assert.equal(await p.locator('#location').innerText(),first);
+  assert.equal(await p.locator('.station.printed').count(),rooms.length);
+  assert.equal(await p.locator('#plan .legend,#keys,#map-title,#location').count(),0);
+  assert.equal((await p.locator('.plan-head').innerText()).trim(),'');
+  assert.equal(await p.locator('.station[aria-current="location"]').textContent(),first);
+  const chart=await p.locator('#atlas').evaluate(c=>{
+    const ink=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    const levels=new Set();
+    let holes=0;
+    for(let i=0;i<ink.length;i+=28){
+      if(ink[i+3]===255)levels.add(ink[i]);
+      if(!ink[i+3])holes++;
+    }
+    return {ratio:c.width/c.height,count:levels.size,holes};
+  });
+  assert.equal(chart.ratio,1000/(phone?1248:832));
+  assert(chart.count>=5&&chart.count<=8&&chart.holes>300,'screened ink on transparent paper edges');
+  assert.equal(await p.locator('#zoom').getAttribute('aria-label'),'지도 확대');
   await button('zoom');
+  assert.equal(await p.locator('#zoom').getAttribute('aria-label'),'지도 축소');
   assert(await p.locator('#plot').evaluate(v=>v.scrollWidth>v.clientWidth&&v.scrollHeight>v.clientHeight));
   await button('zoom');await p.keyboard.press('Escape');await p.locator('#plan[open]').waitFor({state:'detached'});
   await button('map');
@@ -135,8 +153,10 @@ async function check(browser,id,phone){
     }
   }
   if(phone){
+    await button('map');
     await p.setViewportSize({width:844,height:390});
-    await button('map'); await shot('landscape');
+    await p.waitForFunction(()=>{const c=document.querySelector('#atlas');return c.width/c.height===1000/832});
+    await shot('landscape');
     await press(p.locator('#diagram').getByRole('button',{name:first,exact:true}));await at(first);
     await press(p.locator('button.exit').first()); await at(exits[0]);
   }

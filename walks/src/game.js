@@ -40,7 +40,7 @@
   }
   function previous(){ if(stack.length)move(stack[stack.length-1].name,true); }
   function makeMap(){
-    el('map-title').textContent=Story.name+' 안내도';
+    el('plan').setAttribute('aria-label',Story.name+' 지도');
     floor=setup.floorPlan(el('diagram'),setup.site,rooms,move);
     const plot=el('plot');
     let grab;
@@ -64,7 +64,7 @@
     });
     el('zoom').onclick=()=>{
       const zoom=plot.classList.toggle('zoomed');
-      el('zoom').textContent=zoom?'− 축소':'＋ 확대';
+      el('zoom').setAttribute('aria-label',zoom?'지도 축소':'지도 확대');
       el('zoom').setAttribute('aria-pressed',zoom);
       const btn=floor.labels.find(b=>b.hasAttribute('aria-current'));
       if(zoom&&btn){
@@ -79,7 +79,7 @@
     if(busy) return;
     stopInput();
     el('plot').classList.remove('zoomed');
-    el('zoom').textContent='＋ 확대';el('zoom').setAttribute('aria-pressed',false);
+    el('zoom').setAttribute('aria-label','지도 확대');el('zoom').setAttribute('aria-pressed',false);
     box.showModal();floor.print();
     floor.labels.find(b=>b.hasAttribute('aria-current'))?.focus({preventScroll:true});
   }
