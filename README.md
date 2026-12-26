@@ -4,9 +4,22 @@
 
 [산길 사우나](docs/sauna.html) 11곳과 [고속도로 휴게소](docs/rest-stop.html) 8곳을 탐색하는 두 편의 Twine 게임이다.
 
-![모바일 게임 선택 화면 QR 코드](twine-night-walks-qr.png)
+## 내 담당 장소만 작업하기
+
+처음에는 아래 문장을 그대로 Codex에 붙여 넣고, 게임과 장소만 본인 담당으로 바꿔 주세요.
+
+> https://github.com/hyun2xyz/twine-night-walks 를 이 컴퓨터에 받아서 agent.md를 읽어 줘. 나는 휴게소 식당과 편의점 담당이야. 두 곳만 열어 줘.
+
+이어서 “식당에서 냉장고를 열면 귀신이 보이고 그냥 지나가면 아무 일도 없게 해 줘”처럼 말하면 됩니다. 한 곳만 골라도 됩니다. 직접 내려받을 때는 [ZIP 파일](https://github.com/hyun2xyz/twine-night-walks/archive/refs/heads/main.zip)을 풀고 Codex에서 그 폴더를 여세요.
+
+- **산길 사우나** · 목욕탕 앞, 매표소, 신발장, 탈의실, 매점, 대중탕, 세신실, 한방탕, 안마탕, 사우나, 샤워부스
+- **고속도로 휴게소** · 주차장, 정문, 화장실, 식당, 편의점, 야외 통로, 잡화점, 코인 노래방
+
+[Codex 작업 규칙](agent.md) · 각자 수정한 내용은 자기 컴퓨터에 남습니다.
 
 ## 휴대폰에서 시작하기
+
+![모바일 게임 선택 화면 QR 코드](twine-night-walks-qr.png)
 
 HTTPS로 배포된 선택 화면에서 게임을 고른다. 오른쪽 위 **자이로**를 누르고 기기가 동작 및 방향 접근을 요청하면 허용한다. 휴대폰을 든 채 몸을 돌리거나 위아래로 기울이면 시점이 변한다. 화면 아래 눈금 중앙을 누르면 현재 자세를 정면으로 맞춘다. 센서가 없어도 손가락으로 시점을 돌릴 수 있다.
 
@@ -22,6 +35,6 @@ HTTPS로 배포된 선택 화면에서 게임을 고른다. 오른쪽 위 **자�
 
 ## 배포
 
-GitHub 저장소는 비공개다. 사이트는 Cloudflare Pages의 `twine-night-walks` 프로젝트에 [직접 업로드](https://developers.cloudflare.com/pages/get-started/direct-upload/) 방식으로 배포하며 주소를 아는 사람은 로그인 없이 실행할 수 있다. 커밋을 푸시해도 사이트는 자동으로 바뀌지 않는다.
+사이트는 Cloudflare Pages의 `twine-night-walks` 프로젝트에 [직접 업로드](https://developers.cloudflare.com/pages/get-started/direct-upload/) 방식으로 배포하며 주소를 아는 사람은 로그인 없이 실행할 수 있다. 커밋을 푸시해도 사이트는 자동으로 바뀌지 않는다.
 
 배포할 때는 빌드한 `docs/index.html`, `docs/sauna.html`, `docs/rest-stop.html`만 별도 폴더에 복사한다. 이 폴더를 `wrangler pages deploy <폴더> --project-name twine-night-walks --branch main`으로 업로드한다.
