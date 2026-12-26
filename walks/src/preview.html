@@ -1,0 +1,24 @@
+<meta name="robots" content="noindex,nofollow,noarchive">
+<script>
+// SugarCube checks storage before Story JavaScript runs. In opaque previews
+// only, use two private, ephemeral stores within this document.
+(() => {
+  for (const name of ['localStorage','sessionStorage']) {
+    try { if (window[name] && typeof window[name].getItem === 'function') continue; }
+    catch { /* The frame has no storage origin. */ }
+    const local = Object.create({
+      get length() { return Object.keys(this).length; },
+      key(i) { return Object.keys(this)[i] ?? null; },
+      getItem(key) { return Object.prototype.hasOwnProperty.call(this,key) ? this[key] : null; },
+      setItem(key,value) {
+        Object.defineProperty(this,String(key),{
+          value:String(value), enumerable:true, writable:true, configurable:true
+        });
+      },
+      removeItem(key) { delete this[key]; },
+      clear() { for (const key of Object.keys(this)) delete this[key]; }
+    });
+    Object.defineProperty(window,name,{value:local,configurable:true});
+  }
+})();
+</script>

@@ -1,0 +1,89 @@
+html, body, #walk { width:100%; height:100%; margin:0; padding:0; overflow:hidden; overscroll-behavior:none; background:#050505; color:#f8f8f6; }
+#passages, #walk [hidden], #ui-bar {display:none!important}
+#walk { position:fixed; inset:0; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; font:16px/1.45 Galmuri,monospace; --px:clamp(16px,2.65vw,60px); --py:clamp(15px,3.6vh,46px); --edge:drop-shadow(0 2px 2px #000) drop-shadow(0 0 5px #0009); }
+#walk *,#walk *::before,#walk *::after {box-sizing:border-box}
+#walk p,#walk h1,#walk h2 {margin:0; padding:0; font:inherit; letter-spacing:0}
+#walk button {appearance:none; margin:0; background:none; color:inherit; border:none; padding:0; min-width:44px; min-height:44px; font:inherit; text-align:center; cursor:pointer; display:flex; align-items:center; justify-content:center; touch-action:manipulation; transition:opacity .18s,color .18s,background-color .18s;}
+#walk button:focus-visible {outline:2px dashed white;outline-offset:4px}
+#walk button:disabled { opacity:.35; cursor:default;}
+#walk svg {display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter;}
+#surround,#view,#rain,.shade,#portals,#veil {position:absolute;inset:0;width:100%;height:100%;display:block}
+#surround { touch-action:none;cursor:grab; overflow:hidden;background:#030303}
+#surround.moving, #surround.moving * {cursor:grabbing!important}
+#rain, #veil,.shade,#portals {pointer-events:none}
+#view,#rain {image-rendering:pixelated}
+.shade { background:radial-gradient(ellipse 82% 86% at center,transparent 40%,#0002 69%,#000a 100%), linear-gradient(to bottom,#0009 0%,transparent 21%,transparent 73%,#000b 100%); }
+#veil {background:#050505;opacity:0;transition:opacity .24s ease-in}
+#walk.loading #veil {opacity:1;transition-duration:.17s}
+#walk.step #surround {transform:scale(1.105);transition:transform .20s ease-in}
+#walk #loading {position:absolute;left:0;right:0;top:46%;text-align:center;display:none}
+#walk.loading #loading {display:block;animation:appear 1s .38s both}
+@keyframes appear {from{opacity:0}to{opacity:1}}
+#walk header, #walk footer {position:absolute;display:flex;align-items:center;justify-content:space-between;left:max(var(--px),env(safe-area-inset-left));right:max(var(--px),env(safe-area-inset-right));pointer-events:none;z-index:2;}
+#walk header {top:max(var(--py),env(safe-area-inset-top))}
+#walk footer {bottom:max(var(--py),env(safe-area-inset-bottom))}
+#walk header button,#walk footer button {pointer-events:auto;filter:var(--edge)}
+#place {display:flex; align-items:center; gap:15px;filter:var(--edge);}
+
+
+#title {display:block;font-size:13px;letter-spacing:.066em;color:#d0ceca;}
+#walk #room {font-size:clamp(19px,1.48vw,26px);line-height:1.55;}
+#tools {display:flex; gap:clamp(1px,.85vw,20px);margin-right:-10px}
+#tools button, #map, #back,#turn>button {opacity:.88}
+#walk #torch[aria-pressed=true] {color:#161616;background:#eee;box-shadow:inset 0 0 0 3px #111}
+#tools .slash, #walk.quiet #place, #walk.quiet #tools button:not(#eyes), #walk.quiet footer,#walk.quiet #portals,#walk.loading #portals {visibility:hidden;pointer-events:none}
+#walk.quiet #eyes .slash {visibility:visible}
+#walk.quiet #eyes {opacity:.35;}
+#walk #map,#walk #back {gap:.6em; font-size:16px;}
+#turn {display:flex; align-items:center; position:absolute; left:50%; transform:translateX(-50%); justify-content:center; bottom:0;}
+#hint {position:absolute;bottom:calc(100% + 7px);font-size:14px;white-space:nowrap;text-shadow:0 1px 3px black,0 1px 6px black;opacity:.85;transition:opacity .36s}
+#walk.looked #hint {opacity:0}
+#dial {width:clamp(92px,14vw,170px); height:38px;display:block}
+#walk #turn svg {width:19px;height:19px;stroke-width:2.5}
+#walk .exit {pointer-events:auto;touch-action:none;flex-direction:column;position:absolute;gap:7px; min-width:72px;min-height:74px; white-space:nowrap; transform:translate(-50%,-31%); --label:#fbfbf6; color:var(--label); text-shadow:1px 1px 2px #000; filter:drop-shadow(0 1px 2px #000a); }
+#walk .exit svg {width:39px;height:39px;background:#0a0a0ab8;stroke-width:2.2; border:1px solid #fffd;border-radius:50%; box-shadow:0 0 0 3px #0004; transition:transform .15s,background .15s}
+#walk .exit span {background:#070707d9;font-size:clamp(14px,1.15vw,18px);padding:3px 10px 4px;line-height:1.36}
+#walk .exit:focus-visible svg {background:#fafafa;color:#0a0a0a}
+@media(hover:hover){
+  #walk .exit:hover svg {transform:translateY(-3px);background:#fafafa;color:#0a0a0a}
+  #walk header button:hover, #walk footer button:not(:disabled):hover {opacity:1; filter:var(--edge) drop-shadow(0 0 6px #fff9);}
+}
+@media(max-width:580px){
+  #walk {--px:16px;--py:19px}
+  
+  
+  #title{font-size:11px}
+  #walk #room {font-size:17px}#walk #tools svg {width:21px;height:21px}
+  #walk #map,#walk #back {font-size:12px;gap:6px;flex-direction:column}
+  #walk footer {align-items:flex-end}
+  #walk .exit svg {width:35px;height:35px}
+  #hint {font-size:12px;bottom:98%}
+}
+@media(max-height:500px){
+  #walk {--py:9px}#title{font-size:11px}
+  #walk #room {font-size:16px}
+  
+  #hint {display:none}
+  #walk .exit {gap:3px}#walk .exit svg {width:31px;height:31px}
+  #walk .exit span {font-size:13px}
+}
+@media(pointer:coarse){#keys{display:none}}
+@media(prefers-reduced-motion:reduce){#walk * {transition:none!important; animation:none!important}}
+#story {position:static;margin:0;padding:0}
+#walk .edge {position:absolute;top:52%;transform:translateY(-50%);background:#060606b5; pointer-events:auto;touch-action:none;padding:0 12px;gap:6px;font-size:14px;max-width:47vw;}
+#walk .edge svg {width:13px;height:13px;stroke-width:2.5}
+#walk .edge.left {left:0}#walk .edge.right {right:0;flex-direction:row-reverse}
+#walk .edge.right svg {transform:rotate(180deg)}
+@media(hover:hover){#walk .edge:hover {background:black}}
+#walk #gyro{padding:0 4px;min-height:44px;font-size:14px;white-space:nowrap}
+#gyro span{border:1px solid #fffd;padding:5px 7px;line-height:1.25;background:#1119}
+#gyro[aria-busy="true"] span{border-style:dashed}
+#gyro[aria-pressed="true"] span{color:#0c0c0c;background:#fffaed;box-shadow:inset 0 0 0 2px #111}
+#walk #sensor-note{position:absolute;pointer-events:none;z-index:2;top:calc(max(var(--py),env(safe-area-inset-top)) + 64px);left:50%;transform:translateX(-50%);text-align:center;color:#fff;background:#0c0c0ce8;padding:9px 13px;max-width:88%;width:max-content;line-height:1.6;word-break:keep-all;font-size:13px;}
+#walk #sensor-note:empty,#walk.quiet #sensor-note{display:none}
+@media(max-width:380px){
+  #walk #gyro{font-size:12px;padding:0 2px}
+  #gyro span{padding:5px}
+  #tools{gap:0}
+  #walk #tools button:not(#gyro){min-width:39px}
+}

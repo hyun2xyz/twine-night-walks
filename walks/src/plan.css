@@ -1,0 +1,76 @@
+/* A folded guide. Only the map scrolls, so the key and zoom remain usable. */
+#walk #plan {
+  --paper:#e6cc98;--ink:#392c1d;--pencil:#a22d1b;
+  --serif:"AppleMyungjo","Batang","Noto Serif CJK KR","Songti SC",serif;
+  margin:auto;padding:0;width:min(96vw,1050px,calc(113dvh - 84px));
+  max-width:98vw;max-height:98dvh;overflow:visible;
+  color:var(--ink);font:600 16px/1.45 var(--serif);border:0;background:none;
+}
+#walk #plan::backdrop{background:#0e0b07cc;backdrop-filter:blur(3px)}
+.plan-inner{position:relative;filter:drop-shadow(0 13px 22px #000a)}
+.plan-head{position:absolute;inset:0 0 auto;z-index:4;pointer-events:none}
+#walk #map-title{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#walk #close{
+  position:absolute;right:-12px;top:-10px;pointer-events:auto;min-width:41px;min-height:41px;
+  background:#332a1d;color:#f7e6bd;box-shadow:1px 2px 4px #2f221667;border:1px solid #dbbf89;
+  outline:1px solid #eeddb799;outline-offset:-5px;
+}
+#walk #close svg{width:18px;height:18px;stroke-width:2}
+#plot{position:relative;width:100%;aspect-ratio:1000/832;overflow:hidden;isolation:isolate;background:#dac28d;clip-path:inset(0)}
+#diagram{position:relative;width:100%;height:100%;container-type:inline-size}
+#plot.zoomed{overflow:auto;overscroll-behavior:contain;cursor:grab;scrollbar-width:thin;scrollbar-color:#75512d var(--paper)}
+#plot.zoomed #diagram{width:170%;height:170%}
+#plot.grabbing,#plot.grabbing *{cursor:grabbing!important}
+#atlas,#walk #drawing{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#walk #drawing{fill:none;stroke:none}
+#drawing .tint{pointer-events:all;cursor:pointer;fill:transparent;touch-action:manipulation}
+#pin{stroke:var(--pencil);stroke-width:3.4;stroke-linecap:round;fill:none;pointer-events:none}
+#pin path+path{stroke-width:1.8;opacity:.68}
+#walk .station{
+  position:absolute;transform:translate(-50%,-50%);width:max-content;min-width:0;min-height:36px;
+  color:#2c2014;font:700 clamp(12px,2.89cqw,44px)/1.1 var(--serif);letter-spacing:.018em;
+  text-shadow:0 0 2px #fff3cd,0 -1.5px 1px #f8ebc3,0 1.5px 1px #feeabd,1.5px 0 1px #ffefc1,-1.5px 0 1px #feeabc,0 0 5px #f7e8bf;
+  white-space:nowrap;padding:0 .18em;-webkit-text-stroke:.018em;
+}
+#walk .station[aria-current],#walk .station.pointed,.current{color:#922415}
+#walk .station:focus-visible{outline:1px dashed var(--ink);outline-offset:1px}
+#walk #plan button:focus:not(:focus-visible){outline:none}
+.legend,#keys{
+  color:#42301d;background:linear-gradient(90deg,#bf965e,#e1c791 3%,#ecd6a8 31%,#d3b579 33.4%,#f7e3b6 33.6%,#e6cd97 64%,#d3b77c 66.8%,#f1dcb1 67%,#dcc08a 96%,#b0834d);
+}
+.legend,.current{display:flex;align-items:center;justify-content:space-between}
+.legend{position:relative;z-index:2;padding:0 3%;font-size:clamp(12px,1.98vh,18px);border-top:1px solid #4d38207a}
+.current{gap:.56em;color:#8a2418}
+.current:before{content:"";width:1.35em;height:.78em;transform:rotate(-9deg);border:2px solid var(--pencil);border-radius:50%}
+#location{font-weight:700}
+.tip{font-size:.95em;letter-spacing:.04em}
+#walk #zoom{padding:0 3px;min-height:40px;white-space:nowrap;color:#392712}
+#walk #zoom:focus-visible{outline:1px dashed var(--ink);outline-offset:-2px}
+#keys{display:none}
+@media(min-width:800px) and (min-height:720px) and (pointer:fine){
+  #keys{position:absolute;top:calc(100% + 9px);width:100%;display:block;font:12px/1.4 Galmuri,monospace;text-align:center;color:#cebfa4;background:none}
+  #keys br{display:none}
+}
+@media(hover:hover){
+  #walk .station.pointed,#walk #plan button:hover{text-decoration:underline;text-underline-offset:3px}
+  #walk #close:hover{background:#76281b}
+}
+@media(max-width:600px){
+  #walk #plan{width:97vw}
+  #walk #close{right:-2px;top:-25px;min-width:36px;min-height:36px}
+  #walk .station{font-size:clamp(11px,3.36cqw,28px);letter-spacing:-.03em;min-height:31px;}
+  #plot.zoomed #diagram{width:195%;height:195%}
+  .legend{padding:0 2%;font-size:12px}
+  .tip{font-size:11px;letter-spacing:-.02em}
+}
+@media(max-width:365px){.tip{display:none}}
+@media(max-height:610px){
+  #walk #plan{width:min(94vw,calc(116dvh - 53px))}
+  #walk .station{min-height:28px;font-size:clamp(10.5px,3.26cqw,26px)}
+  #walk #close{top:0;right:-36px;min-width:36px;min-height:36px}
+  #walk #zoom{min-height:34px}
+  .legend{padding:0 2%;font-size:12px}
+}
+@media(max-height:610px) and (max-aspect-ratio:13/10){
+  #walk #close{right:-4px;top:-6px}
+}

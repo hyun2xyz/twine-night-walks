@@ -1,0 +1,42 @@
+:: StoryInterface {"position":"850,100"}
+<div id="passages" hidden></div>
+<main id="walk" aria-label="공간 탐색" class="loading">
+  <div id="surround">
+    <canvas id="view" role="img"></canvas>
+    <canvas id="rain" aria-hidden="true" hidden></canvas>
+    <div class="shade"></div>
+    <div id="portals" role="navigation" aria-label="이동할 곳"></div>
+  </div>
+  <div id="veil" aria-hidden="true"></div>
+  <p id="loading" role="status">불러오는 중</p>
+  <p id="sensor-note" role="status" aria-live="polite"></p>
+  <header>
+    <div id="place">
+      <div><span id="title"></span><h1 id="room" aria-live="polite"></h1></div>
+    </div>
+    <nav id="tools" aria-label="화면 설정">
+      <button id="gyro" aria-pressed="false" title="자이로 켜기" hidden><span>자이로</span></button>
+      <button id="torch" aria-label="손전등" aria-pressed="false" title="손전등 (F)"><svg viewBox="0 0 24 24"><path d="M5 2h14v5l-4 5v10H9V12L5 7zM6 6h12m-7 8h2"/></svg></button>
+      <button id="eyes" aria-label="표시 숨기기" aria-pressed="false" title="표시 숨기기 (H)"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12 12 26 2 12Z"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/><path class="slash" d="M3 3l18 18"/></svg></button>
+      <button id="expand" aria-label="전체 화면" title="전체 화면"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </nav>
+  </header>
+  <footer>
+    <button id="map" aria-haspopup="dialog" title="지도 (M)"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span>지도</span></button>
+    <div id="turn">
+      <div id="hint">드래그로 둘러보기</div>
+      <button id="left" title="왼쪽으로 회전 (←)" aria-label="왼쪽으로 회전"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button>
+      <button id="center" title="처음 방향 보기 (R)" aria-label="처음 방향 보기"><canvas id="dial" width="340" height="76"></canvas></button>
+      <button id="right" title="오른쪽으로 회전 (→)" aria-label="오른쪽으로 회전"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    </div>
+    <button id="back" title="이전 장소로 돌아가기 (S)" disabled><svg viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h12a6 6 0 0 1 0 12h-3"/></svg><span>뒤로</span></button>
+  </footer>
+  <dialog id="plan" aria-labelledby="map-title">
+    <div class="plan-inner">
+      <div class="plan-head"><h2 id="map-title">약도</h2><button id="close" aria-label="지도 닫기" title="닫기 (Esc)"><svg viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></svg></button></div>
+      <div id="plot"><div id="diagram"></div></div>
+      <div class="legend"><span class="current">현 위치 <b id="location"></b></span><span class="tip">장소를 눌러 이동</span><button id="zoom" aria-pressed="false">＋ 확대</button></div>
+      <div id="keys">← → 회전　 ↑ ↓ 위아래　 W 이동　 S 뒤로　<br/>M 지도　 F 손전등　 H 표시　 R 정면</div>
+    </div>
+  </dialog>
+</main>
