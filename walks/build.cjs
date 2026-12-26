@@ -21,6 +21,8 @@ const atlas={
 };
 const assemble = (id,site) => {
   const source=read('story/'+id+'.twee');
+  const codec=require('./scene-data.cjs');
+  const scenes=codec.validate(JSON.parse(read('story/'+id+'.json')),codec.rooms(source));
   const parts=source.split(/^:: /m).filter(t=>t.split('\n')[0].includes('[room'));
   const rooms=new Map(), photos={};
   for(const text of parts){
@@ -49,8 +51,8 @@ const assemble = (id,site) => {
   const file=(name,s)=>{fs.writeFileSync(join(dir,name),s);};
   try {
     file('walk.twee',source+'\n'+read('src/interface.twee'));
-    file('style.css',css);
-    file('walk.js','setup.site='+JSON.stringify(site)+';\nsetup.photos='+JSON.stringify(photos)+';\nsetup.atlas='+JSON.stringify(atlas)+';\n'+read('src/scenery.js')+'\n'+read('src/render.js')+'\n'+read('src/atlas.js')+'\n'+read('src/plan.js')+'\n'+read('src/gyro.js')+'\n'+read('src/game.js'));
+    file('style.css',css+'\n'+read('src/encounter.css'));
+    file('walk.js','setup.scenes='+JSON.stringify(scenes)+';\nsetup.site='+JSON.stringify(site)+';\nsetup.photos='+JSON.stringify(photos)+';\nsetup.atlas='+JSON.stringify(atlas)+';\n'+read('src/scenery.js')+'\n'+read('src/render.js')+'\n'+read('src/atlas.js')+'\n'+read('src/plan.js')+'\n'+read('src/gyro.js')+'\n'+read('src/encounter.js')+'\n'+read('src/game.js'));
     execFileSync(bin,['-f','sugarcube-2','--head='+join(__dirname,'src/preview.html'),'-o',join(dir,id+'.html'),join(dir,'walk.twee'),join(dir,'style.css'),join(dir,'walk.js')],{env,stdio:'inherit'});
     const out=join(output,id+'.html');
     fs.copyFileSync(join(dir,id+'.html'),out);

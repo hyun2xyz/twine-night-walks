@@ -53,6 +53,7 @@ setup.panorama = function(canvas,dial,rain,assets){
     }
     const centered=Math.abs(near(camera.yaw-camera.front))<1e-6&&Math.abs(camera.y-camera.frontY)<1e-6;
     const home=tex.address(w/h<.86?room.narrow:room.u,room.y);
+    if(setup.scenes[room.name]?.turn) home.x=mod(home.x+setup.scenes[room.name].turn/360,1);
     camera.front=home.x;camera.frontY=home.y;
     if(centered){camera.yaw=home.x;camera.y=home.y;}
     lens();paint();
@@ -158,6 +159,7 @@ setup.panorama = function(canvas,dial,rain,assets){
       tex=cache.get(next.name);room=next;
       exits=next.links.map(e=>({...e,...tex.address(e.u,e.y)}));
       const home=tex.address(canvas.clientWidth/canvas.clientHeight<.86?next.narrow:next.u,next.y);
+      if(setup.scenes[room.name]?.turn) home.x=mod(home.x+setup.scenes[room.name].turn/360,1);
       camera.front=home.x;camera.frontY=home.y;
       camera.yaw=pose?.yaw??home.x;camera.y=pose?.y??home.y;
       resize();weatherChange();

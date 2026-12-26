@@ -48,3 +48,11 @@
 - `src/gyro.js`는 자이로 입력, `src/start.html`은 장소 선택 화면이다. `node motion-check.cjs`로 방향 센서 값을 모의 입력해 시점 전환, 권한 거절, 센서 미응답을 검사한다.
 
 게임 화면의 글꼴은 Galmuri11이며 라이선스는 `fonts/Galmuri-OFL.txt`에 있다. SugarCube 저작권과 배포 조건은 각 HTML 상단에 들어 있다. 게임 배경에 사용한 이미지의 권리는 각 원저작자에게 있다.
+
+### 장소별 상호작용
+
+각 게임의 `story/*.json`은 `.twee`의 기존 장소에 붙는 선택 항목이다. 빈 객체면 기존 게임을 그대로 플레이할 수 있다. 장소별로 안내 문구, 비, 밝기, 색조, 안개, 시작 방향, 조사할 대상과 선택지를 설정한다. 소지품은 현재 플레이 중에만 유지된다. 기본 지도와 이동 경로는 언제나 사용 가능하다.
+
+`scene-data.cjs`가 허용 항목과 목적지, 소지품의 획득 가능 여부를 검사한다. 문구는 일반 텍스트로 표시한다. `node --test walks/scene-data.test.cjs`와 `node walks/build.cjs --pages`를 실행한 뒤 Chrome과 Playwright로 `walks/check.cjs`, `walks/scene-check.cjs`, `walks/motion-check.cjs`를 확인한다.
+
+[GitHub Pages 게임 선택](https://hyun2xyz.github.io/twine-night-walks-play/)에는 빌드한 index.html, rest-stop.html, sauna.html만 배포한다. 게임에 표시되는 텍스트와 이미지는 공개된다.

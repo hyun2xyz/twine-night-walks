@@ -37,6 +37,8 @@ async function exercise(browser,sauna){
   assert(await p.evaluate(()=>window.isSecureContext));
   assert.equal(await p.evaluate(()=>window.requests),0);
   await active(false);await shot('phone');
+  // Wait for the initial ResizeObserver redraw before sampling the idle camera.
+  await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))));
   const before=await hash();await signal(142);assert.equal(await hash(),before);
   await tap('gyro');
   await p.waitForFunction(()=>document.querySelector('#sensor-note').textContent.includes('세워'));

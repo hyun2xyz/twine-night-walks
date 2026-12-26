@@ -1,0 +1,17 @@
+#haze {position:absolute;inset:0;pointer-events:none;opacity:0}
+#encounter {position:absolute;left:50%;bottom:max(96px,calc(85px + env(safe-area-inset-bottom)));transform:translateX(-50%);width:min(92%,36rem);display:grid;justify-items:center;gap:6px;text-align:center;pointer-events:none}
+#walk.quiet #encounter,#walk.loading #encounter {visibility:hidden}
+#walk #encounter p,#walk #encounter button {padding:7px 12px;background:#090908db;text-shadow:1px 1px #000;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+#walk #encounter button {pointer-events:auto;border:1px solid #f5f1dfbd}
+#walk #encounter button::before {content:'＋';margin-right:8px;color:#ffe18f}
+#walk #story-panel {width:min(90vw,28rem);max-height:82dvh;padding:0;overflow:auto;background:#131310;color:#fffbed;border:1px solid #e9e5d0;font:inherit}
+#story-panel::backdrop {background:#050504ad}
+#story-panel section {padding:20px;display:grid;gap:.7rem;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+#story-panel section :empty {display:none}
+#walk #story-panel h2 {font-size:1.22em;color:#ffe18f}
+#walk #story-panel small,#story-panel [aria-live] {color:#f2dca4}
+#walk #story-panel button {width:100%;padding:9px 2px;text-align:left;justify-content:flex-start;border-top:1px dashed #fff6;line-height:1.6}
+#walk #story-panel button::before {content:'▸';padding-right:.6em}
+#walk #story-panel .dismiss {justify-content:center;color:#ccc}
+#walk #story-panel button:hover,#walk #encounter button:hover {background:#302c23}
+@media (max-height:460px) {#encounter{bottom:66px;font-size:13px}#walk #encounter p{max-height:4em;overflow:auto;pointer-events:auto}}

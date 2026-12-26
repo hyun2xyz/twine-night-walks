@@ -7,7 +7,7 @@
   const rooms = new Map();
   const stack = [];
   const held = new Set();
-  let root, camera, room, ready=false, busy=false, resume, turning, pointer, keysFrame;
+  let encounters,root, camera, room, ready=false, busy=false, resume, turning, pointer, keysFrame;
   let visible=[], markers=[], guide, floor,gyro;
 
   // The .twee passages are the editable source of both exits and map routes.
@@ -18,7 +18,7 @@
       const [,to,u,v]=text.match(/^\[\[([^\]]+)\]\]\s+([\d.]+)\s+([\d.]+)$/);
       return {to,u:+u,y:+v};
     });
-    return {name:p.name,photos:photos.split(','),rain:p.tags.includes('rain'),x:+x,row:+row,u:+u,narrow:+narrow,y:+y,light:+light,depth:+depth,links};
+    return {name:p.name,photos:photos.split(','),rain:setup.scenes[p.name]?.rain??p.tags.includes('rain'),x:+x,row:+row,u:+u,narrow:+narrow,y:+y,light:+light,depth:+depth,links};
   }
   function move(name, back=false) {
     if(busy || !rooms.has(name))return;
@@ -165,7 +165,7 @@
   function setInput(){
     const surface=el('surround');
     gyro=setup.deviceLook(camera,el('gyro'),el('sensor-note'),
-      ()=>busy||pointer||turning||held.size||el('plan').open);
+      ()=>busy||encounters.blocking()||pointer||turning||held.size||el('plan').open);
     el('plan').addEventListener('close',()=>gyro.reset());
     let cancelled=false;
     surface.addEventListener('pointerdown',e=>{
@@ -205,7 +205,7 @@
       keysFrame=held.size?requestAnimationFrame(keyLoop):0;
     }
     document.addEventListener('keydown',e=>{
-      if(busy||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
+      if(busy||encounters.blocking()||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
       if(el('plan').open) {
         if(e.code==='KeyM'&&!e.repeat)map();
         return;
@@ -257,6 +257,7 @@
       el('title').textContent=Story.name;
       camera=setup.panorama(el('view'),el('dial'),el('rain'),setup.photos);
       camera.onpaint=plot;
+      encounters=setup.encounters(root,move,stopInput);
       makeMap();setInput();ready=true;
     }
     busy=true;
@@ -269,6 +270,7 @@
     el('view').setAttribute('aria-label',Story.name+' '+room.name+' 파노라마');
     el('back').disabled=stack.length===0;
     floor.show(room.name);
+    encounters.show(room);
     root.classList.remove('loading','step');busy=false;
   }
   $(document).on(':passageend.walk',()=>{
