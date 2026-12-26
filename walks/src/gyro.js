@@ -7,8 +7,7 @@ setup.deviceLook=function(camera,button,notice,paused){
   const limit=y=>Math.min(.982,Math.max(.018,y));
   let enabled=false,waiting=false,epoch=0,frame=0,timeout,toast;
   let origin,target,last=0,ignoreUntil=0,previousHeading;
-  const available=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||
-    typeof events?.requestPermission==='function';
+  const available=navigator.maxTouchPoints>0||matchMedia('(any-pointer:coarse)').matches;
   button.hidden=!available;
   function message(text,ms=3000){
     clearTimeout(toast);
